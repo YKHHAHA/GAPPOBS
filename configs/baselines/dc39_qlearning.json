@@ -1,0 +1,49 @@
+{
+  "physics": "dc",
+  "case": "39",
+  "method": "Qlearning",
+  "transitions": 250000,
+  "device": "cpu",
+  "torch_threads": 1,
+  "environment": {
+    "loading_factor": 1.0,
+    "capacity_multiplier": 1.0,
+    "max_steps": 3,
+    "action_space_mode": "all_lines"
+  },
+  "reward_mode": "terminal",
+  "reward_unit": "fraction_initial_load",
+  "workers": 1,
+  "checkpoint_every_steps": 1000,
+  "log_every_steps": 1000,
+  "learning": {
+    "learning_rate": 1.592108624259135e-05,
+    "gamma": 0.9259195592344563,
+    "tau": 0.005517117345707953,
+    "batch_size": 256,
+    "replay_capacity": 500000,
+    "learning_starts": 10000,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.5,
+    "epsilon_decay": 0.99995,
+    "epsilon_decay_steps": 91269,
+    "per_alpha": 0.7983,
+    "per_beta_start": 0.5352,
+    "per_beta_steps": 100000,
+    "target_update_freq": 1000,
+    "policy_noise": 0.2,
+    "noise_clip": 0.5,
+    "policy_freq": 2,
+    "exploration_noise": 0.1,
+    "alpha": 0.2,
+    "target_entropy_multiplier": 1.5,
+    "reward_scale": 1.0,
+    "gradient_clip": null
+  },
+  "model": {
+    "hidden_dim": 256
+  },
+  "evaluation_defaults": {
+    "evaluation_budget": 2446
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "physics": "dc",
+  "case": "IT",
+  "method": "R-DQN",
+  "transitions": 250000,
+  "device": "cpu",
+  "torch_threads": 1,
+  "environment": {
+    "loading_factor": 1.0,
+    "capacity_multiplier": 1.0,
+    "max_steps": 3,
+    "action_space_mode": "all_lines"
+  },
+  "reward_mode": "dense",
+  "reward_unit": "fraction_initial_load",
+  "workers": 1,
+  "checkpoint_every_steps": 1000,
+  "log_every_steps": 1000,
+  "learning": {
+    "learning_rate": 0.0003227454619642182,
+    "gamma": 0.9429803570915054,
+    "tau": 0.007783310920373138,
+    "batch_size": 256,
+    "replay_capacity": 500000,
+    "learning_starts": 5000,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.2,
+    "epsilon_decay": 0.99995,
+    "epsilon_decay_steps": 91269,
+    "per_alpha": 0.7988479055797679,
+    "per_beta_start": 0.46839392980683414,
+    "per_beta_steps": 100000,
+    "target_update_freq": 1000,
+    "policy_noise": 0.2,
+    "noise_clip": 0.5,
+    "policy_freq": 2,
+    "exploration_noise": 0.1,
+    "alpha": 0.2,
+    "target_entropy_multiplier": 1.5,
+    "reward_scale": 1.0,
+    "gradient_clip": null
+  },
+  "model": {
+    "hidden_dim": 512
+  },
+  "evaluation_defaults": {
+    "evaluation_budget": 2446
+  }
+}

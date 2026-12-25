@@ -1,0 +1,43 @@
+{
+  "physics": "dc",
+  "case": "39",
+  "method": "GRNN",
+  "transitions": 250000,
+  "device": "cuda",
+  "torch_threads": 1,
+  "environment": {
+    "loading_factor": 1.0,
+    "capacity_multiplier": 1.0,
+    "max_steps": 3,
+    "action_space_mode": "all_lines"
+  },
+  "reward_mode": "dense",
+  "reward_unit": "fraction_initial_load",
+  "workers": 1,
+  "checkpoint_every_steps": 1000,
+  "warmup_episodes": 100,
+  "updates_per_transition": 3,
+  "grnn": {
+    "learning_rate": 0.005,
+    "gamma": 0.99,
+    "batch_size": 32,
+    "replay_capacity": 5000,
+    "horizon": 3,
+    "hidden_dim": 48,
+    "output_dim": 48,
+    "filter_taps": 3,
+    "output_taps": 3,
+    "readout_dim": 2,
+    "epsilon_min": 0.1,
+    "epsilon": 1.0,
+    "target_interval": 1,
+    "feature_indices": null,
+    "use_raw_x": false,
+    "normalize_gso": false,
+    "reward_scale": 1.0,
+    "max_grad_norm": null
+  },
+  "evaluation_defaults": {
+    "evaluation_budget": 2446
+  }
+}

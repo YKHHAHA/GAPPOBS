@@ -1,0 +1,1346 @@
+{
+  "manuscript": "A Graph Reinforcement Learning Search Framework for Predicting Fault Chains in Various Scale Power Systems",
+  "evaluation_protocol": {
+    "training_interaction_budget": 250000,
+    "evaluation_budget": 2446,
+    "episode_horizon_L": 3,
+    "target_distinct_chains_K": 1200,
+    "beam_width": 1200,
+    "parallel_evaluation_workers": 8,
+    "capacity_generalization_multipliers": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "beam_width_ablation_widths": [
+      1200,
+      2400,
+      4800
+    ]
+  },
+  "gappo": {
+    "shared_hyperparameters": {
+      "architecture": {
+        "gatv2_layers": 4,
+        "heads": 2,
+        "head_dim": 32,
+        "hidden_dim_total": 64,
+        "actor_readout": "line_endpoints",
+        "actor_mlp": "192->64->1 (ReLU)",
+        "critic_head": "linear 64->1",
+        "state_norm": false
+      },
+      "optimizer": "Adam",
+      "learning_rate_initial": 0.00417,
+      "learning_rate_final": 2e-06,
+      "cosine_lr": true,
+      "gamma": 0.9912,
+      "gae_lambda": 0.907,
+      "objective": "kl_penalty",
+      "initial_beta": 1.0,
+      "target_kl": 0.01,
+      "ppo_epochs": 9,
+      "minibatch_size": 32,
+      "value_coeff": 0.6589,
+      "max_grad_norm": 0.5,
+      "reward_mode": "terminal",
+      "reward_norm": true,
+      "advantage_norm": true,
+      "return_norm": false,
+      "use_mask": true,
+      "workers": 4,
+      "steps_per_worker": 25,
+      "transitions_per_batch": 100,
+      "total_updates": 2500
+    },
+    "preliminary_optuna_search_space": {
+      "learning_rate": "1e-4 to 1e-2 (log scale)",
+      "gamma": [
+        0.9,
+        0.999
+      ],
+      "gae_lambda": [
+        0.9,
+        1.0
+      ],
+      "value_coeff": [
+        0.3,
+        0.7
+      ],
+      "ppo_epochs": [
+        2,
+        10
+      ],
+      "gatv2_heads": [
+        1,
+        2,
+        4
+      ],
+      "hidden_and_fc_widths": [
+        32,
+        64,
+        128
+      ],
+      "minibatch_sizes": [
+        32,
+        64,
+        128
+      ],
+      "objective": "mean episode reward over final 50 * W episodes"
+    },
+    "systems": {
+      "dc39": {
+        "config_file": "configs/gappo/dc39_gappo.json",
+        "entropy_schedule": "1.2->0.4",
+        "entropy_start": 1.2,
+        "entropy_end": 0.4
+      },
+      "dc118": {
+        "config_file": "configs/gappo/dc118_gappo.json",
+        "entropy_schedule": "1.2->0.4",
+        "entropy_start": 1.2,
+        "entropy_end": 0.4
+      },
+      "dc300": {
+        "config_file": "configs/gappo/dc300_gappo.json",
+        "entropy_schedule": "0.36->0.12",
+        "entropy_start": 0.36,
+        "entropy_end": 0.12
+      },
+      "dcit": {
+        "config_file": "configs/gappo/dcit_gappo.json",
+        "entropy_schedule": "0.12->0.04",
+        "entropy_start": 0.12,
+        "entropy_end": 0.04
+      },
+      "ac39": {
+        "config_file": "configs/gappo/ac39_gappo.json",
+        "entropy_schedule": "1.2->0.4",
+        "entropy_start": 1.2,
+        "entropy_end": 0.4
+      }
+    }
+  },
+  "baselines": {
+    "hpo_and_exploration_band_selection": {
+      "selected_hpo_trials": {
+        "Qlearning": 23,
+        "islanding": 39,
+        "gcaps": 20,
+        "R-DQN": 5,
+        "SAC": 29,
+        "TD3": 42
+      }
+    },
+    "methods": {
+      "GRNN": {
+        "config_files": {
+          "dc39": "configs/baselines/dc39_grnn.json",
+          "dc118": "configs/baselines/dc118_grnn.json",
+          "dc300": "configs/baselines/dc300_grnn.json",
+          "dcit": "configs/baselines/dcit_grnn.json",
+          "ac39": "configs/baselines/ac39_grnn.json"
+        },
+        "reward_mode": "dense",
+        "hyperparameters_by_grid": {
+          "dc39": {
+            "learning_rate": 0.005,
+            "gamma": 0.99,
+            "batch_size": 32,
+            "replay_capacity": 5000,
+            "horizon": 3,
+            "hidden_dim": 48,
+            "output_dim": 48,
+            "filter_taps": 3,
+            "output_taps": 3,
+            "readout_dim": 2,
+            "epsilon_min": 0.1,
+            "epsilon": 1.0,
+            "target_interval": 1,
+            "feature_indices": null,
+            "use_raw_x": false,
+            "normalize_gso": false,
+            "reward_scale": 1.0,
+            "max_grad_norm": null
+          },
+          "dc118": {
+            "learning_rate": 0.005,
+            "gamma": 0.99,
+            "batch_size": 32,
+            "replay_capacity": 5000,
+            "horizon": 3,
+            "hidden_dim": 48,
+            "output_dim": 48,
+            "filter_taps": 3,
+            "output_taps": 3,
+            "readout_dim": 2,
+            "epsilon_min": 0.1,
+            "epsilon": 1.0,
+            "target_interval": 1,
+            "feature_indices": null,
+            "use_raw_x": false,
+            "normalize_gso": false,
+            "reward_scale": 1.0,
+            "max_grad_norm": null
+          },
+          "dc300": {
+            "learning_rate": 0.005,
+            "gamma": 0.99,
+            "batch_size": 32,
+            "replay_capacity": 5000,
+            "horizon": 3,
+            "hidden_dim": 48,
+            "output_dim": 48,
+            "filter_taps": 3,
+            "output_taps": 3,
+            "readout_dim": 2,
+            "epsilon_min": 0.1,
+            "epsilon": 1.0,
+            "target_interval": 1,
+            "feature_indices": null,
+            "use_raw_x": false,
+            "normalize_gso": false,
+            "reward_scale": 1.0,
+            "max_grad_norm": null
+          },
+          "dcit": {
+            "learning_rate": 0.005,
+            "gamma": 0.99,
+            "batch_size": 32,
+            "replay_capacity": 5000,
+            "horizon": 3,
+            "hidden_dim": 48,
+            "output_dim": 48,
+            "filter_taps": 3,
+            "output_taps": 3,
+            "readout_dim": 2,
+            "epsilon_min": 0.1,
+            "epsilon": 1.0,
+            "target_interval": 1,
+            "feature_indices": null,
+            "use_raw_x": false,
+            "normalize_gso": false,
+            "reward_scale": 1.0,
+            "max_grad_norm": null
+          },
+          "ac39": {
+            "learning_rate": 0.005,
+            "gamma": 0.99,
+            "batch_size": 32,
+            "replay_capacity": 5000,
+            "horizon": 3,
+            "hidden_dim": 48,
+            "output_dim": 48,
+            "filter_taps": 3,
+            "output_taps": 3,
+            "readout_dim": 2,
+            "epsilon_min": 0.1,
+            "epsilon": 1.0,
+            "target_interval": 1,
+            "feature_indices": null,
+            "use_raw_x": false,
+            "normalize_gso": false,
+            "reward_scale": 1.0,
+            "max_grad_norm": null
+          }
+        }
+      },
+      "islanding": {
+        "config_files": {
+          "dc39": "configs/baselines/dc39_islanding.json",
+          "dc118": "configs/baselines/dc118_islanding.json",
+          "dc300": "configs/baselines/dc300_islanding.json",
+          "dcit": "configs/baselines/dcit_islanding.json",
+          "ac39": "configs/baselines/ac39_islanding.json"
+        },
+        "reward_mode": "terminal",
+        "hyperparameters_by_grid": {
+          "dc39": {
+            "model": {
+              "state_norm": false,
+              "features_dim": 128
+            },
+            "learning": {
+              "objective": "clip",
+              "learning_rate": 0.0005609697823071077,
+              "gamma": 0.9133441506939523,
+              "gae_lambda": 0.9339726885774657,
+              "epochs": 5,
+              "minibatch_size": 100,
+              "clip_param": 0.2999880023850631,
+              "target_kl": 0.01,
+              "initial_beta": 1.0,
+              "entropy_coeff": 0.4,
+              "value_coeff": 0.3560880374720213,
+              "max_grad_norm": 0.5,
+              "reward_norm": false,
+              "advantage_norm": true,
+              "return_norm": false,
+              "reward_scale": 1.0,
+              "use_mask": true
+            },
+            "schedule": {
+              "cosine_lr": false,
+              "min_lr": 2e-06,
+              "entropy_start": 0.4,
+              "entropy_end": 0.4
+            }
+          },
+          "dc118": {
+            "model": {
+              "state_norm": false,
+              "features_dim": 128
+            },
+            "learning": {
+              "objective": "clip",
+              "learning_rate": 0.0005609697823071077,
+              "gamma": 0.9133441506939523,
+              "gae_lambda": 0.9339726885774657,
+              "epochs": 5,
+              "minibatch_size": 100,
+              "clip_param": 0.2999880023850631,
+              "target_kl": 0.01,
+              "initial_beta": 1.0,
+              "entropy_coeff": 0.4,
+              "value_coeff": 0.3560880374720213,
+              "max_grad_norm": 0.5,
+              "reward_norm": false,
+              "advantage_norm": true,
+              "return_norm": false,
+              "reward_scale": 1.0,
+              "use_mask": true
+            },
+            "schedule": {
+              "cosine_lr": false,
+              "min_lr": 2e-06,
+              "entropy_start": 0.4,
+              "entropy_end": 0.4
+            }
+          },
+          "dc300": {
+            "model": {
+              "state_norm": false,
+              "features_dim": 128
+            },
+            "learning": {
+              "objective": "clip",
+              "learning_rate": 0.0005609697823071077,
+              "gamma": 0.9133441506939523,
+              "gae_lambda": 0.9339726885774657,
+              "epochs": 5,
+              "minibatch_size": 100,
+              "clip_param": 0.2999880023850631,
+              "target_kl": 0.01,
+              "initial_beta": 1.0,
+              "entropy_coeff": 0.4,
+              "value_coeff": 0.3560880374720213,
+              "max_grad_norm": 0.5,
+              "reward_norm": false,
+              "advantage_norm": true,
+              "return_norm": false,
+              "reward_scale": 1.0,
+              "use_mask": true
+            },
+            "schedule": {
+              "cosine_lr": false,
+              "min_lr": 2e-06,
+              "entropy_start": 0.4,
+              "entropy_end": 0.4
+            }
+          },
+          "dcit": {
+            "model": {
+              "state_norm": false,
+              "features_dim": 128
+            },
+            "learning": {
+              "objective": "clip",
+              "learning_rate": 0.0005609697823071077,
+              "gamma": 0.9133441506939523,
+              "gae_lambda": 0.9339726885774657,
+              "epochs": 5,
+              "minibatch_size": 100,
+              "clip_param": 0.2999880023850631,
+              "target_kl": 0.01,
+              "initial_beta": 1.0,
+              "entropy_coeff": 0.4,
+              "value_coeff": 0.3560880374720213,
+              "max_grad_norm": 0.5,
+              "reward_norm": false,
+              "advantage_norm": true,
+              "return_norm": false,
+              "reward_scale": 1.0,
+              "use_mask": true
+            },
+            "schedule": {
+              "cosine_lr": false,
+              "min_lr": 2e-06,
+              "entropy_start": 0.4,
+              "entropy_end": 0.4
+            }
+          },
+          "ac39": {
+            "model": {
+              "state_norm": false,
+              "features_dim": 128
+            },
+            "learning": {
+              "objective": "clip",
+              "learning_rate": 0.0005609697823071077,
+              "gamma": 0.9133441506939523,
+              "gae_lambda": 0.9339726885774657,
+              "epochs": 5,
+              "minibatch_size": 100,
+              "clip_param": 0.2999880023850631,
+              "target_kl": 0.01,
+              "initial_beta": 1.0,
+              "entropy_coeff": 0.12,
+              "value_coeff": 0.3560880374720213,
+              "max_grad_norm": 0.5,
+              "reward_norm": false,
+              "advantage_norm": true,
+              "return_norm": false,
+              "reward_scale": 1.0,
+              "use_mask": true
+            },
+            "schedule": {
+              "cosine_lr": false,
+              "min_lr": 2e-06,
+              "entropy_start": 0.12,
+              "entropy_end": 0.12
+            }
+          }
+        }
+      },
+      "gcaps": {
+        "config_files": {
+          "dc39": "configs/baselines/dc39_gcaps.json",
+          "dc118": "configs/baselines/dc118_gcaps.json",
+          "dc300": "configs/baselines/dc300_gcaps.json",
+          "dcit": "configs/baselines/dcit_gcaps.json",
+          "ac39": "configs/baselines/ac39_gcaps.json"
+        },
+        "reward_mode": "terminal",
+        "hyperparameters_by_grid": {
+          "dc39": {
+            "model": {
+              "state_norm": false,
+              "features_dim": 128,
+              "capsule_dim": 256,
+              "n_capsules": 3,
+              "polynomial_order": 2
+            },
+            "learning": {
+              "objective": "clip",
+              "learning_rate": 7.393850167489555e-05,
+              "gamma": 0.9763158065268316,
+              "gae_lambda": 0.9796890084290919,
+              "epochs": 3,
+              "minibatch_size": 32,
+              "clip_param": 0.2635264948577628,
+              "target_kl": 0.01,
+              "initial_beta": 1.0,
+              "entropy_coeff": 0.4,
+              "value_coeff": 0.5616192067276348,
+              "max_grad_norm": 0.5,
+              "reward_norm": false,
+              "advantage_norm": true,
+              "return_norm": false,
+              "reward_scale": 1.0,
+              "use_mask": true
+            },
+            "schedule": {
+              "cosine_lr": false,
+              "min_lr": 2e-06,
+              "entropy_start": 0.4,
+              "entropy_end": 0.4
+            }
+          },
+          "dc118": {
+            "model": {
+              "state_norm": false,
+              "features_dim": 128,
+              "capsule_dim": 256,
+              "n_capsules": 3,
+              "polynomial_order": 2
+            },
+            "learning": {
+              "objective": "clip",
+              "learning_rate": 7.393850167489555e-05,
+              "gamma": 0.9763158065268316,
+              "gae_lambda": 0.9796890084290919,
+              "epochs": 3,
+              "minibatch_size": 32,
+              "clip_param": 0.2635264948577628,
+              "target_kl": 0.01,
+              "initial_beta": 1.0,
+              "entropy_coeff": 0.4,
+              "value_coeff": 0.5616192067276348,
+              "max_grad_norm": 0.5,
+              "reward_norm": false,
+              "advantage_norm": true,
+              "return_norm": false,
+              "reward_scale": 1.0,
+              "use_mask": true
+            },
+            "schedule": {
+              "cosine_lr": false,
+              "min_lr": 2e-06,
+              "entropy_start": 0.4,
+              "entropy_end": 0.4
+            }
+          },
+          "dc300": {
+            "model": {
+              "state_norm": false,
+              "features_dim": 128,
+              "capsule_dim": 256,
+              "n_capsules": 3,
+              "polynomial_order": 2
+            },
+            "learning": {
+              "objective": "clip",
+              "learning_rate": 7.393850167489555e-05,
+              "gamma": 0.9763158065268316,
+              "gae_lambda": 0.9796890084290919,
+              "epochs": 3,
+              "minibatch_size": 32,
+              "clip_param": 0.2635264948577628,
+              "target_kl": 0.01,
+              "initial_beta": 1.0,
+              "entropy_coeff": 0.4,
+              "value_coeff": 0.5616192067276348,
+              "max_grad_norm": 0.5,
+              "reward_norm": false,
+              "advantage_norm": true,
+              "return_norm": false,
+              "reward_scale": 1.0,
+              "use_mask": true
+            },
+            "schedule": {
+              "cosine_lr": false,
+              "min_lr": 2e-06,
+              "entropy_start": 0.4,
+              "entropy_end": 0.4
+            }
+          },
+          "dcit": {
+            "model": {
+              "state_norm": false,
+              "features_dim": 128,
+              "capsule_dim": 256,
+              "n_capsules": 3,
+              "polynomial_order": 2
+            },
+            "learning": {
+              "objective": "clip",
+              "learning_rate": 7.393850167489555e-05,
+              "gamma": 0.9763158065268316,
+              "gae_lambda": 0.9796890084290919,
+              "epochs": 3,
+              "minibatch_size": 32,
+              "clip_param": 0.2635264948577628,
+              "target_kl": 0.01,
+              "initial_beta": 1.0,
+              "entropy_coeff": 0.12,
+              "value_coeff": 0.5616192067276348,
+              "max_grad_norm": 0.5,
+              "reward_norm": false,
+              "advantage_norm": true,
+              "return_norm": false,
+              "reward_scale": 1.0,
+              "use_mask": true
+            },
+            "schedule": {
+              "cosine_lr": false,
+              "min_lr": 2e-06,
+              "entropy_start": 0.12,
+              "entropy_end": 0.12
+            }
+          },
+          "ac39": {
+            "model": {
+              "state_norm": false,
+              "features_dim": 128,
+              "capsule_dim": 256,
+              "n_capsules": 3,
+              "polynomial_order": 2
+            },
+            "learning": {
+              "objective": "clip",
+              "learning_rate": 7.393850167489555e-05,
+              "gamma": 0.9763158065268316,
+              "gae_lambda": 0.9796890084290919,
+              "epochs": 3,
+              "minibatch_size": 32,
+              "clip_param": 0.2635264948577628,
+              "target_kl": 0.01,
+              "initial_beta": 1.0,
+              "entropy_coeff": 0.4,
+              "value_coeff": 0.5616192067276348,
+              "max_grad_norm": 0.5,
+              "reward_norm": false,
+              "advantage_norm": true,
+              "return_norm": false,
+              "reward_scale": 1.0,
+              "use_mask": true
+            },
+            "schedule": {
+              "cosine_lr": false,
+              "min_lr": 2e-06,
+              "entropy_start": 0.4,
+              "entropy_end": 0.4
+            }
+          }
+        }
+      },
+      "Qlearning": {
+        "config_files": {
+          "dc39": "configs/baselines/dc39_qlearning.json",
+          "dc118": "configs/baselines/dc118_qlearning.json",
+          "dc300": "configs/baselines/dc300_qlearning.json",
+          "dcit": "configs/baselines/dcit_qlearning.json",
+          "ac39": "configs/baselines/ac39_qlearning.json"
+        },
+        "reward_mode": "terminal",
+        "hyperparameters_by_grid": {
+          "dc39": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 1.592108624259135e-05,
+              "gamma": 0.9259195592344563,
+              "tau": 0.005517117345707953,
+              "batch_size": 256,
+              "replay_capacity": 500000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.5,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dc118": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 1.592108624259135e-05,
+              "gamma": 0.9259195592344563,
+              "tau": 0.005517117345707953,
+              "batch_size": 256,
+              "replay_capacity": 500000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.5,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dc300": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 1.592108624259135e-05,
+              "gamma": 0.9259195592344563,
+              "tau": 0.005517117345707953,
+              "batch_size": 256,
+              "replay_capacity": 500000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.5,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dcit": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 1.592108624259135e-05,
+              "gamma": 0.9259195592344563,
+              "tau": 0.005517117345707953,
+              "batch_size": 256,
+              "replay_capacity": 500000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.5,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "ac39": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 1.592108624259135e-05,
+              "gamma": 0.9259195592344563,
+              "tau": 0.005517117345707953,
+              "batch_size": 256,
+              "replay_capacity": 500000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.5,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          }
+        }
+      },
+      "R-DQN": {
+        "config_files": {
+          "dc39": "configs/baselines/dc39_rdqn.json",
+          "dc118": "configs/baselines/dc118_rdqn.json",
+          "dc300": "configs/baselines/dc300_rdqn.json",
+          "dcit": "configs/baselines/dcit_rdqn.json",
+          "ac39": "configs/baselines/ac39_rdqn.json"
+        },
+        "reward_mode": "dense",
+        "hyperparameters_by_grid": {
+          "dc39": {
+            "model": {
+              "hidden_dim": 512
+            },
+            "learning": {
+              "learning_rate": 0.0003227454619642182,
+              "gamma": 0.9429803570915054,
+              "tau": 0.007783310920373138,
+              "batch_size": 256,
+              "replay_capacity": 500000,
+              "learning_starts": 5000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.2,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7988479055797679,
+              "per_beta_start": 0.46839392980683414,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dc118": {
+            "model": {
+              "hidden_dim": 512
+            },
+            "learning": {
+              "learning_rate": 0.0003227454619642182,
+              "gamma": 0.9429803570915054,
+              "tau": 0.007783310920373138,
+              "batch_size": 256,
+              "replay_capacity": 500000,
+              "learning_starts": 5000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.2,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7988479055797679,
+              "per_beta_start": 0.46839392980683414,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dc300": {
+            "model": {
+              "hidden_dim": 512
+            },
+            "learning": {
+              "learning_rate": 0.0003227454619642182,
+              "gamma": 0.9429803570915054,
+              "tau": 0.007783310920373138,
+              "batch_size": 256,
+              "replay_capacity": 500000,
+              "learning_starts": 5000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.2,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7988479055797679,
+              "per_beta_start": 0.46839392980683414,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dcit": {
+            "model": {
+              "hidden_dim": 512
+            },
+            "learning": {
+              "learning_rate": 0.0003227454619642182,
+              "gamma": 0.9429803570915054,
+              "tau": 0.007783310920373138,
+              "batch_size": 256,
+              "replay_capacity": 500000,
+              "learning_starts": 5000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.2,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7988479055797679,
+              "per_beta_start": 0.46839392980683414,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "ac39": {
+            "model": {
+              "hidden_dim": 512
+            },
+            "learning": {
+              "learning_rate": 0.0003227454619642182,
+              "gamma": 0.9429803570915054,
+              "tau": 0.007783310920373138,
+              "batch_size": 256,
+              "replay_capacity": 500000,
+              "learning_starts": 5000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.2,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7988479055797679,
+              "per_beta_start": 0.46839392980683414,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          }
+        }
+      },
+      "SAC": {
+        "config_files": {
+          "dc39": "configs/baselines/dc39_sac.json",
+          "dc118": "configs/baselines/dc118_sac.json",
+          "dc300": "configs/baselines/dc300_sac.json",
+          "dcit": "configs/baselines/dcit_sac.json",
+          "ac39": "configs/baselines/ac39_sac.json"
+        },
+        "reward_mode": "dense",
+        "hyperparameters_by_grid": {
+          "dc39": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 5.403478823068883e-05,
+              "gamma": 0.9306572412267238,
+              "tau": 0.009132616839173074,
+              "batch_size": 512,
+              "replay_capacity": 1000000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.05,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.15260128512062207,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dc118": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 5.403478823068883e-05,
+              "gamma": 0.9306572412267238,
+              "tau": 0.009132616839173074,
+              "batch_size": 512,
+              "replay_capacity": 1000000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.05,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.15260128512062207,
+              "target_entropy_multiplier": -0.68,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dc300": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 5.403478823068883e-05,
+              "gamma": 0.9306572412267238,
+              "tau": 0.009132616839173074,
+              "batch_size": 512,
+              "replay_capacity": 1000000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.05,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.15260128512062207,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dcit": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 5.403478823068883e-05,
+              "gamma": 0.9306572412267238,
+              "tau": 0.009132616839173074,
+              "batch_size": 512,
+              "replay_capacity": 1000000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.05,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.15260128512062207,
+              "target_entropy_multiplier": -0.68,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "ac39": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 5.403478823068883e-05,
+              "gamma": 0.9306572412267238,
+              "tau": 0.009132616839173074,
+              "batch_size": 512,
+              "replay_capacity": 1000000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.05,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.2,
+              "noise_clip": 0.5,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.15260128512062207,
+              "target_entropy_multiplier": -0.68,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          }
+        }
+      },
+      "TD3": {
+        "config_files": {
+          "dc39": "configs/baselines/dc39_td3.json",
+          "dc118": "configs/baselines/dc118_td3.json",
+          "dc300": "configs/baselines/dc300_td3.json",
+          "dcit": "configs/baselines/dcit_td3.json",
+          "ac39": "configs/baselines/ac39_td3.json"
+        },
+        "reward_mode": "dense",
+        "hyperparameters_by_grid": {
+          "dc39": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 3.297683058964442e-05,
+              "gamma": 0.9931402894655653,
+              "tau": 0.001756443182653536,
+              "batch_size": 512,
+              "replay_capacity": 1000000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.05,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.11976855390420393,
+              "noise_clip": 0.3487725297114215,
+              "policy_freq": 2,
+              "exploration_noise": 0.3,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dc118": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 3.297683058964442e-05,
+              "gamma": 0.9931402894655653,
+              "tau": 0.001756443182653536,
+              "batch_size": 512,
+              "replay_capacity": 1000000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.05,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.11976855390420393,
+              "noise_clip": 0.3487725297114215,
+              "policy_freq": 2,
+              "exploration_noise": 0.03,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dc300": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 3.297683058964442e-05,
+              "gamma": 0.9931402894655653,
+              "tau": 0.001756443182653536,
+              "batch_size": 512,
+              "replay_capacity": 1000000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.05,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.11976855390420393,
+              "noise_clip": 0.3487725297114215,
+              "policy_freq": 2,
+              "exploration_noise": 0.03,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "dcit": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 3.297683058964442e-05,
+              "gamma": 0.9931402894655653,
+              "tau": 0.001756443182653536,
+              "batch_size": 512,
+              "replay_capacity": 1000000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.05,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.11976855390420393,
+              "noise_clip": 0.3487725297114215,
+              "policy_freq": 2,
+              "exploration_noise": 0.1,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          },
+          "ac39": {
+            "model": {
+              "hidden_dim": 256
+            },
+            "learning": {
+              "learning_rate": 3.297683058964442e-05,
+              "gamma": 0.9931402894655653,
+              "tau": 0.001756443182653536,
+              "batch_size": 512,
+              "replay_capacity": 1000000,
+              "learning_starts": 10000,
+              "epsilon_start": 1.0,
+              "epsilon_end": 0.05,
+              "epsilon_decay": 0.99995,
+              "epsilon_decay_steps": 91269,
+              "per_alpha": 0.7983,
+              "per_beta_start": 0.5352,
+              "per_beta_steps": 100000,
+              "target_update_freq": 1000,
+              "policy_noise": 0.11976855390420393,
+              "noise_clip": 0.3487725297114215,
+              "policy_freq": 2,
+              "exploration_noise": 0.3,
+              "alpha": 0.2,
+              "target_entropy_multiplier": 1.5,
+              "reward_scale": 1.0,
+              "gradient_clip": null
+            },
+            "schedule": null
+          }
+        }
+      }
+    }
+  },
+  "ablations": {
+    "ppo_no_graph_configs": {
+      "dc39": "configs/ablations/dc39_ppo.json",
+      "dc118": "configs/ablations/dc118_ppo.json",
+      "dc300": "configs/ablations/dc300_ppo.json",
+      "dcit": "configs/ablations/dcit_ppo.json",
+      "ac39": "configs/ablations/ac39_ppo.json"
+    },
+    "table4_configuration_ablations": {
+      "dc39_dense_reward": "configs/ablations/dc39_gappo_dense.json",
+      "dc39_masking_disabled": "configs/ablations/dc39_gappo_maskoff.json",
+      "dc39_reward_norm_disabled": "configs/ablations/dc39_gappo_rewardnormoff.json",
+      "dc39_restricted_23_lines": {
+        "config_file": "configs/ablations/dc39_gappo_restricted.json",
+        "count": 23,
+        "allowed_action_ids": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          34,
+          37,
+          39,
+          41,
+          43
+        ]
+      },
+      "dc118_restricted_50_lines": {
+        "config_file": "configs/ablations/dc118_gappo_restricted.json",
+        "count": 50,
+        "allowed_action_ids": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          20,
+          22,
+          30,
+          31,
+          32,
+          35,
+          36,
+          37,
+          40,
+          49,
+          50,
+          51,
+          52,
+          53,
+          65,
+          69,
+          86,
+          89,
+          90,
+          92,
+          93,
+          94,
+          97,
+          98,
+          99,
+          103,
+          111,
+          113,
+          118,
+          119,
+          120,
+          121,
+          123,
+          129,
+          130,
+          131,
+          132,
+          134,
+          155,
+          159,
+          169,
+          175
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "source_root": "vendored_dc_simulator",
+  "files": [
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\environment.py",
+      "copy": "code-new\\legacy_dc\\environment.py",
+      "source_sha256": "f2b3fe03347a6d5ffb4de04eeaf9256d6756736146b8b1243e900e817d8d6070",
+      "source_bytes": 82999
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\case_data\\case118.py",
+      "copy": "code-new\\legacy_dc\\case_data\\case118.py",
+      "source_sha256": "5df16f0daf1ed18160c91978b0e9a5bb0cbb798fcb4b0367dedeacab524a3386",
+      "source_bytes": 30371
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\case_data\\case300.py",
+      "copy": "code-new\\legacy_dc\\case_data\\case300.py",
+      "source_sha256": "6a7a9fd63ffe8214c584d68c0391c8089a026674045975b1612ec173b2fc3a11",
+      "source_bytes": 61001
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\case_data\\case39.py",
+      "copy": "code-new\\legacy_dc\\case_data\\case39.py",
+      "source_sha256": "ef13fa255b6d44bdb83ec72a5f9cfad7a7bdb0a77a5975ed2343f35d75401c84",
+      "source_bytes": 12563
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\case_data\\caseIT.py",
+      "copy": "code-new\\legacy_dc\\case_data\\caseIT.py",
+      "source_sha256": "2dd628874bcc37fe5f51ed68774cdab3a3b35f80e15c21f2ad56ece1e9f14789",
+      "source_bytes": 115692
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\power_functions\\rundcpf_my.py",
+      "copy": "code-new\\legacy_dc\\power_functions\\rundcpf_my.py",
+      "source_sha256": "27344d659ea580dcae7c39ab5761d89f5e3cdb4d946c80017dbe5e4c70c0d0b1",
+      "source_bytes": 6281
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\power_functions\\runpf_my.py",
+      "copy": "code-new\\legacy_dc\\power_functions\\runpf_my.py",
+      "source_sha256": "91f67c7bf242e11ee8aaacb9711720e27fc311b3b8adf54d42250bb36db95a6f",
+      "source_bytes": 11276
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\power_functions\\bustypes.py",
+      "copy": "code-new\\legacy_dc\\power_functions\\bustypes.py",
+      "source_sha256": "287f37bbdee036d41d0d94f57576398314498f88e05737b85efa2b8e15ed0408",
+      "source_bytes": 1806
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\power_functions\\dcpf.py",
+      "copy": "code-new\\legacy_dc\\power_functions\\dcpf.py",
+      "source_sha256": "dc5486f6cb69afc7bdb9b39addd001110870cb986e982bea04fb2ad970fddda7",
+      "source_bytes": 1169
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\n1_capacity_files\\case39_n1_capacities.npy",
+      "copy": "code-new\\legacy_dc\\n1_capacity_files\\case39_n1_capacities.npy",
+      "source_sha256": "c1f5bf66848939007649317857dceccd32df0e3024894872476be920925f1cfc",
+      "source_bytes": 496
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\n1_capacity_files\\case118_n1_capacities.npy",
+      "copy": "code-new\\legacy_dc\\n1_capacity_files\\case118_n1_capacities.npy",
+      "source_sha256": "4d0e33e57e02613f778008aed4a673330527a82dc04ed931ff3e2bfc0ed5d111",
+      "source_bytes": 1560
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\n1_capacity_files\\case300_n1_capacities.npy",
+      "copy": "code-new\\legacy_dc\\n1_capacity_files\\case300_n1_capacities.npy",
+      "source_sha256": "4a04471332c7cb7f5b7651138e14a131b65633c3f914f77e9de18bd7e93c0c27",
+      "source_bytes": 3400
+    },
+    {
+      "source": "code\\GAPPO\\GATv2PPO_final2\\n1_capacity_files\\caseIT_n1_capacities.npy",
+      "copy": "code-new\\legacy_dc\\n1_capacity_files\\caseIT_n1_capacities.npy",
+      "source_sha256": "72fc7774f397c8fa6bd00e6f3128d313203c2299d6e8345ce71d211337ae5865",
+      "source_bytes": 5256
+    }
+  ],
+  "contract": "dc-corrected-v1",
+  "notes": "Originals untouched. Runtime fixes and physical corrections are documented in legacy_evidence_audit.json."
+}

@@ -1,0 +1,46 @@
+{
+  "physics": "ac",
+  "case": "39",
+  "method": "SAC",
+  "transitions": 250000,
+  "device": "cpu",
+  "torch_threads": 1,
+  "environment": {
+    "solver_cache_entries": 2048
+  },
+  "reward_mode": "dense",
+  "reward_unit": "fraction_initial_load",
+  "workers": 1,
+  "checkpoint_every_steps": 1000,
+  "log_every_steps": 1000,
+  "learning": {
+    "learning_rate": 5.403478823068883e-05,
+    "gamma": 0.9306572412267238,
+    "tau": 0.009132616839173074,
+    "batch_size": 512,
+    "replay_capacity": 1000000,
+    "learning_starts": 10000,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay": 0.99995,
+    "epsilon_decay_steps": 91269,
+    "per_alpha": 0.7983,
+    "per_beta_start": 0.5352,
+    "per_beta_steps": 100000,
+    "target_update_freq": 1000,
+    "policy_noise": 0.2,
+    "noise_clip": 0.5,
+    "policy_freq": 2,
+    "exploration_noise": 0.1,
+    "alpha": 0.15260128512062207,
+    "target_entropy_multiplier": -0.68,
+    "reward_scale": 1.0,
+    "gradient_clip": null
+  },
+  "model": {
+    "hidden_dim": 256
+  },
+  "evaluation_defaults": {
+    "evaluation_budget": 2446
+  }
+}

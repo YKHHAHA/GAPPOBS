@@ -1,0 +1,51 @@
+{
+  "physics": "dc",
+  "case": "300",
+  "method": "islanding",
+  "transitions": 250000,
+  "device": "cpu",
+  "torch_threads": 1,
+  "environment": {
+    "loading_factor": 1.0,
+    "capacity_multiplier": 1.0,
+    "max_steps": 3,
+    "action_space_mode": "all_lines"
+  },
+  "reward_mode": "terminal",
+  "reward_unit": "fraction_initial_load",
+  "workers": 4,
+  "steps_per_worker": 25,
+  "checkpoint_every_updates": 10,
+  "model": {
+    "state_norm": false,
+    "features_dim": 128
+  },
+  "learning": {
+    "objective": "clip",
+    "learning_rate": 0.0005609697823071077,
+    "gamma": 0.9133441506939523,
+    "gae_lambda": 0.9339726885774657,
+    "epochs": 5,
+    "minibatch_size": 100,
+    "clip_param": 0.2999880023850631,
+    "target_kl": 0.01,
+    "initial_beta": 1.0,
+    "entropy_coeff": 0.4,
+    "value_coeff": 0.3560880374720213,
+    "max_grad_norm": 0.5,
+    "reward_norm": false,
+    "advantage_norm": true,
+    "return_norm": false,
+    "reward_scale": 1.0,
+    "use_mask": true
+  },
+  "schedule": {
+    "cosine_lr": false,
+    "min_lr": 2e-06,
+    "entropy_start": 0.4,
+    "entropy_end": 0.4
+  },
+  "evaluation_defaults": {
+    "evaluation_budget": 2446
+  }
+}

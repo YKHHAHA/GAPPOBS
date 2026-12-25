@@ -1,0 +1,54 @@
+{
+  "physics": "dc",
+  "case": "39",
+  "method": "gcaps",
+  "transitions": 250000,
+  "device": "cpu",
+  "torch_threads": 1,
+  "environment": {
+    "loading_factor": 1.0,
+    "capacity_multiplier": 1.0,
+    "max_steps": 3,
+    "action_space_mode": "all_lines"
+  },
+  "reward_mode": "terminal",
+  "reward_unit": "fraction_initial_load",
+  "workers": 4,
+  "steps_per_worker": 25,
+  "checkpoint_every_updates": 10,
+  "model": {
+    "state_norm": false,
+    "features_dim": 128,
+    "capsule_dim": 256,
+    "n_capsules": 3,
+    "polynomial_order": 2
+  },
+  "learning": {
+    "objective": "clip",
+    "learning_rate": 7.393850167489555e-05,
+    "gamma": 0.9763158065268316,
+    "gae_lambda": 0.9796890084290919,
+    "epochs": 3,
+    "minibatch_size": 32,
+    "clip_param": 0.2635264948577628,
+    "target_kl": 0.01,
+    "initial_beta": 1.0,
+    "entropy_coeff": 0.4,
+    "value_coeff": 0.5616192067276348,
+    "max_grad_norm": 0.5,
+    "reward_norm": false,
+    "advantage_norm": true,
+    "return_norm": false,
+    "reward_scale": 1.0,
+    "use_mask": true
+  },
+  "schedule": {
+    "cosine_lr": false,
+    "min_lr": 2e-06,
+    "entropy_start": 0.4,
+    "entropy_end": 0.4
+  },
+  "evaluation_defaults": {
+    "evaluation_budget": 2446
+  }
+}
